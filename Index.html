@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Systems Theory Flyer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f0eb;
+    color: #2d2a26;
+    line-height: 1.6;
+    padding: 20px;
+  }
+
+  .flyer {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fffef9;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    overflow: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1a3a3a 0%, #2d5a5a 50%, #3d7a7a 100%);
+    color: #fff;
+    padding: 40px 50px;
+    text-align: center;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: #fffef9;
+    border-radius: 50% 50% 0 0;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8em;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  .header .subtitle {
+    font-size: 1.15em;
+    font-weight: 300;
+    opacity: 0.9;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .header .tagline {
+    margin-top: 12px;
+    font-style: italic;
+    opacity: 0.85;
+    font-size: 1em;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 30px 50px;
+    position: relative;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6em;
+    color: #1a3a3a;
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #c4a35a;
+    display: inline-block;
+  }
+
+  /* BIG PICTURE */
+  .big-picture {
+    background: #f8f5f0;
+    border-left: 5px solid #c4a35a;
+    padding: 20px 25px;
+    border-radius: 0 12px 12px 0;
+    font-size: 1.05em;
+    margin-bottom: 10px;
+  }
+  .big-picture strong { color: #1a3a3a; }
+
+  /* TIMELINE */
+  .timeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .timeline-item {
+    flex: 1 1 140px;
+    background: #1a3a3a;
+    color: #fff;
+    padding: 14px 16px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 140px;
+  }
+  .timeline-item .year {
+    font-weight: 700;
+    font-size: 1.1em;
+    color: #c4a35a;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .timeline-item .event {
+    font-size: 0.82em;
+    line-height: 1.4;
+    opacity: 0.95;
+  }
+
+  /* THEORISTS GRID */
+  .theorists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 10px;
+  }
+  .theorist-card {
+    background: #fff;
+    border: 1px solid #e8e3dc;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: transform 0.2s;
+  }
+  .theorist-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+  .theorist-card .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15em;
+    color: #1a3a3a;
+    font-weight: 700;
+  }
+  .theorist-card .years {
+    font-size: 0.8em;
+    color: #888;
+    margin-bottom: 6px;
+  }
+  .theorist-card .school {
+    display: inline-block;
+    background: #c4a35a;
+    color: #fff;
+    font-size: 0.7em;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .theorist-card .concept {
+    font-size: 0.88em;
+    color: #555;
+    line-height: 1.5;
+  }
+  .theorist-card .concept strong { color: #1a3a3a; }
+
+  /* BOWEN 8 CONCEPTS */
+  .concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .concept-item {
+    background: #f0f4f4;
+    border-radius: 10px;
+    padding: 14px 18px;
+    border-left: 4px solid #2d5a5a;
+  }
+  .concept-item .num {
+    display: inline-block;
+    background: #2d5a5a;
+    color: #fff;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 24px;
+    font-size: 0.8em;
+    font-weight: 700;
+    margin-right: 8px;
+  }
+  .concept-item .title {
+    font-weight: 600;
+    color: #1a3a3a;
+    font-size: 0.95em;
+  }
+  .concept-item .desc {
+    font-size: 0.85em;
+    color: #666;
+    margin-top: 4px;
+    margin-left: 32px;
+  }
+
+  /* COMPARISON TABLE */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.88em;
+  }
+  .compare-table th {
+    background: #1a3a3a;
+    color: #fff;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .compare-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e8e3dc;
+    vertical-align: top;
+  }
+  .compare-table tr:nth-child(even) { background: #f8f5f0; }
+  .compare-table tr:hover { background: #f0ebe3; }
+
+  /* WHY IT MATTERS */
+  .why-box {
+    background: linear-gradient(135deg, #2d5a5a 0%, #1a3a3a 100%);
+    color: #fff;
+    padding: 28px 32px;
+    border-radius: 14px;
+    margin-top: 10px;
+  }
+  .why-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3em;
+    margin-bottom: 12px;
+    color: #c4a35a;
+  }
+  .why-box p { opacity: 0.95; font-size: 0.95em; line-height: 1.7; }
+  .why-box .blend-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .why-box .blend-item {
+    background: rgba(255,255,255,0.1);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.88em;
+  }
+  .why-box .blend-item strong { color: #c4a35a; }
+
+  /* QUICK REF */
+  .quick-ref {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .quick-item {
+    background: #fff;
+    border: 1px solid #ddd8d0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.85em;
+  }
+  .quick-item strong { color: #1a3a3a; }
+
+  /* REFERENCES */
+  .references {
+    background: #f0ebe3;
+    padding: 28px 50px;
+    border-top: 4px solid #c4a35a;
+  }
+  .references h3 {
+    font-family: 'Playfair Display', serif;
+    color: #1a3a3a;
+    margin-bottom: 14px;
+    font-size: 1.2em;
+  }
+  .references ol {
+    padding-left: 20px;
+    font-size: 0.78em;
+    color: #555;
+    line-height: 1.8;
+  }
+  .references li a { color: #2d5a5a; text-decoration: none; }
+  .references li a:hover { text-decoration: underline; }
+
+  /* FOOTER QUOTE */
+  .footer-quote {
+    text-align: center;
+    padding: 30px 50px 40px;
+    font-style: italic;
+    color: #666;
+    font-size: 1.05em;
+    border-top: 1px solid #e8e3dc;
+  }
+  .footer-quote::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 3em;
+    color: #c4a35a;
+    display: block;
+    line-height: 0.5;
+    margin-bottom: 10px;
+  }
+
+  /* PRINT */
+  @media print {
+    body { background: #fff; padding: 0; }
+    .flyer { box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="flyer">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Family Systems Theory</h1>
+    <div class="subtitle">The Full Landscape</div>
+    <div class="tagline">Who, What, When & Why — A Quick-Reference Guide</div>
+  </div>
+
+  <!-- BIG PICTURE -->
+  <div class="section">
+    <h2 class="section-title">The Big Picture</h2>
+    <div class="big-picture">
+      <strong>What it is:</strong> Family systems theory says you cannot understand a person in isolation. Problems are often <em>maintained</em> by the family unit's interaction patterns — not just caused by one person's "fault."<br><br>
+      <strong>Why it matters:</strong> It shifted mental health from "fix the individual" to "understand the system." This changed how therapists, coaches, and even leaders view relationships, conflict, and change.
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="section">
+    <h2 class="section-title">Timeline</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="year">1909</span>
+        <span class="event">Child Guidance Movement begins — first recognition that family context matters</span>
+      </div>
+      <div class="timeline-item">
+        <span class="year">1942</span>
+        <span class="event">American Association of Marriage Counselors founded (precursor to AAMFT)</span>
+      </div>
+      <div class="timeline-item">
+        <span class="year">1950s</span>
+        <span class="event">Bateson's Palo Alto team introduces cybernetics & the "double bind" theory</span>
+      </div>
+      <div class="timeline-item">
+        <span class="year">1954</span>
+        <span class="event">Murray Bowen begins research at NIMH; moves away from psychoanalysis</span>
+      </div>
+      <div class="timeline-item">
+        <span class="year">1960s</span>
+        <span class="event">Explosion of models: Minuchin, Haley, Satir, Whitaker</span>
+      </div>
+      <div class="timeline-item">
+        <span class="year">1966</span>
+        <span class="event">Bowen publishes first formal presentation of his eight interlocking concepts</span>
+      </div>
+      <div class="timeline-item">
+        <span class="year">1970s–80s</span>
+        <span class="event">Milan Systemic School emerges; Brief Strategic Family Therapy integrates models</span>
+      </div>
+      <div class="timeline-item">
+        <span class="year">1990s+</span>
+        <span class="event">Postmodern turn: Narrative & Collaborative therapy challenge the "expert" model</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- THE PIONEERS -->
+  <div class="section">
+    <h2 class="section-title">The Pioneers</h2>
+    <div class="theorists-grid">
+      <div class="theorist-card">
+        <div class="name">Murray Bowen</div>
+        <div class="years">1913 – 1990</div>
+        <div class="school">Intergenerational / Bowenian</div>
+        <div class="concept"><strong>Core belief:</strong> The extended family is the primary source of emotional experience. Anxiety spreads like an infection through generations.<br><strong>Key tool:</strong> The <em>Genogram</em> — a multigenerational family map.<br><strong>Famous concept:</strong> <em>Differentiation of Self</em> — think clearly under emotional pressure while staying connected.</div>
+      </div>
+      <div class="theorist-card">
+        <div class="name">Salvador Minuchin</div>
+        <div class="years">1921 – 2017</div>
+        <div class="school">Structural Family Therapy</div>
+        <div class="concept"><strong>Core belief:</strong> Problems come from <em>maladaptive structure</em> — broken boundaries and bad hierarchy.<br><strong>Famous concepts:</strong> Enmeshment vs. Disengagement, Parental Hierarchy, Subsystems.<br><strong>Technique:</strong> <em>Joining</em> — the therapist enters the family system to restructure it live in the room.</div>
+      </div>
+      <div class="theorist-card">
+        <div class="name">Jay Haley</div>
+        <div class="years">1923 – 2007</div>
+        <div class="school">Strategic Family Therapy</div>
+        <div class="concept"><strong>Core belief:</strong> Problems are maintained by predictable interaction loops. Change the behavior pattern, change the problem.<br><strong>Famous technique:</strong> <em>Paradoxical intervention</em> — prescribe the symptom to break the cycle.<br><strong>Style:</strong> Brief, directive, homework-heavy.</div>
+      </div>
+      <div class="theorist-card">
+        <div class="name">Virginia Satir</div>
+        <div class="years">1916 – 1988</div>
+        <div class="school">Humanistic / Experiential</div>
+        <div class="concept"><strong>Core belief:</strong> Low self-esteem is the root of family dysfunction. People pick partners who match their self-esteem level.<br><strong>Famous concepts:</strong> The "Human Validation Process Model," communication stances (Placater, Blamer, etc.).<br><strong>Style:</strong> Warm, humanistic, focused on emotional honesty.</div>
+      </div>
+      <div class="theorist-card">
+        <div class="name">Carl Whitaker</div>
+        <div class="years">1912 – 1995</div>
+        <div class="school">Experiential Family Therapy</div>
+        <div class="concept"><strong>Core belief:</strong> Families need authentic emotional experiences, not just intellectual insight. Therapy should be creative and sometimes chaotic.<br><strong>Style:</strong> Unconventional, symbolic, uses co-therapy. Believed in the "craziness" of healthy families.</div>
+      </div>
+      <div class="theorist-card">
+        <div class="name">Ivan Boszormenyi-Nagy</div>
+        <div class="years">1920 – 2007</div>
+        <div class="school">Contextual / Intergenerational</div>
+        <div class="concept"><strong>Core belief:</strong> Families operate on an invisible ledger of <em>"invisible loyalties"</em> — unspoken debts passed down generations.<br><strong>Famous concept:</strong> <em>Relational ethics</em> — fairness and trust are the glue of family systems.</div>
+      </div>
+      <div class="theorist-card">
+        <div class="name">Gregory Bateson</div>
+        <div class="years">1904 – 1980</div>
+        <div class="school">Cybernetics / Communication Theory</div>
+        <div class="concept"><strong>Core belief:</strong> Families function like self-regulating machines with <em>feedback loops</em> maintaining homeostasis.<br><strong>Famous concept:</strong> The <em>Double Bind</em> — conflicting messages that trap a person.<br><strong>Legacy:</strong> His work at the Palo Alto MRI laid the foundation for almost all systems thinking.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOWEN 8 CONCEPTS -->
+  <div class="section">
+    <h2 class="section-title">Bowen's Eight Interlocking Concepts</h2>
+    <div class="concepts-grid">
+      <div class="concept-item">
+        <span class="num">1</span><span class="title">Differentiation of Self</span>
+        <div class="desc">Think clearly while staying emotionally connected.</div>
+      </div>
+      <div class="concept-item">
+        <span class="num">2</span><span class="title">Triangles</span>
+        <div class="desc">Two-person tension pulls in a third to stabilize things.</div>
+      </div>
+      <div class="concept-item">
+        <span class="num">3</span><span class="title">Nuclear Family Emotional Process</span>
+        <div class="desc">Four anxiety patterns: marital conflict, dysfunction in one spouse, impairment of a child, or emotional distance.</div>
+      </div>
+      <div class="concept-item">
+        <span class="num">4</span><span class="title">Family Projection Process</span>
+        <div class="desc">Parents transmit anxiety to the most sensitive child.</div>
+      </div>
+      <div class="concept-item">
+        <span class="num">5</span><span class="title">Multigenerational Transmission</span>
+        <div class="desc">Patterns repeat and intensify across generations.</div>
+      </div>
+      <div class="concept-item">
+        <span class="num">6</span><span class="title">Sibling Position</span>
+        <div class="desc">Birth order shapes personality and role expectations.</div>
+      </div>
+      <div class="concept-item">
+        <span class="num">7</span><span class="title">Emotional Cutoff</span>
+        <div class="desc">Distance doesn't solve family tension; it transfers it to new relationships.</div>
+      </div>
+      <div class="concept-item">
+        <span class="num">8</span><span class="title">Societal Emotional Process</span>
+        <div class="desc">Family dynamics scale up to societies: polarization, scapegoating, regression under stress.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARISON -->
+  <div class="section">
+    <h2 class="section-title">How the Theories Compare</h2>
+    <table class="compare-table">
+      <tr>
+        <th>If Bowen asks...</th>
+        <th>Minuchin asks...</th>
+        <th>Haley asks...</th>
+        <th>Satir asks...</th>
+      </tr>
+      <tr>
+        <td>"Where did this pattern come from across generations?"</td>
+        <td>"How is the family organized right now?"</td>
+        <td>"What behavior loop keeps this problem alive?"</td>
+        <td>"How do people feel about themselves in this family?"</td>
+      </tr>
+    </table>
+    <br>
+    <table class="compare-table">
+      <tr>
+        <th>Model</th>
+        <th>Approach</th>
+        <th>Key Tool</th>
+        <th>Duration</th>
+      </tr>
+      <tr>
+        <td><strong>Bowenian</strong></td>
+        <td>Insight & coaching</td>
+        <td>Genograms, family-of-origin work</td>
+        <td>Long-term</td>
+      </tr>
+      <tr>
+        <td><strong>Structural</strong></td>
+        <td>Restructure the system in the room</td>
+        <td>Enactments, boundary mapping</td>
+        <td>Short-term</td>
+      </tr>
+      <tr>
+        <td><strong>Strategic</strong></td>
+        <td>Direct intervention & homework</td>
+        <td>Paradoxes, reframing</td>
+        <td>Brief</td>
+      </tr>
+      <tr>
+        <td><strong>Experiential</strong></td>
+        <td>Emotional experience & authenticity</td>
+        <td>Sculptures, role-play, symbolic work</td>
+        <td>Medium-term</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- WHY IT MATTERS -->
+  <div class="section">
+    <h2 class="section-title">Why It Matters</h2>
+    <div class="why-box">
+      <h3>You Don't Have to Pick One</h3>
+      <p>The most effective practitioners blend these lenses. No single theory owns the truth. Families are complex systems — and complex systems need more than one tool.</p>
+      <div class="blend-list">
+        <div class="blend-item"><strong>Bowen</strong> — understand <em>why</em> patterns repeat across generations</div>
+        <div class="blend-item"><strong>Minuchin</strong> — see <em>how</em> the family is organized right now</div>
+        <div class="blend-item"><strong>Haley</strong> — break the <em>behavioral loop</em> quickly</div>
+        <div class="blend-item"><strong>Satir</strong> — rebuild <em>self-worth</em> and honest communication</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK REF -->
+  <div class="section">
+    <h2 class="section-title">Quick Reference: Which Lens for Which Problem?</h2>
+    <div class="quick-ref">
+      <div class="quick-item"><strong>Generational anxiety, cutoffs, repeating relationship patterns</strong> → Bowenian</div>
+      <div class="quick-item"><strong>Blurred boundaries, parentified kids, chaotic households</strong> → Structural (Minuchin)</div>
+      <div class="quick-item"><strong>Defiant teen, crisis, stuck behavioral loop</strong> → Strategic (Haley)</div>
+      <div class="quick-item"><strong>Low self-esteem, poor communication, emotional shutdown</strong> → Experiential (Satir/Whitaker)</div>
+      <div class="quick-item"><strong>Family feels "unfair," hidden loyalties, legacy burdens</strong> → Contextual (Boszormenyi-Nagy)</div>
+      <div class="quick-item"><strong>Can't see the pattern; everyone blames one person</strong> → Systemic / Milan (circular questioning)</div>
+    </div>
+  </div>
+
+  <!-- FOOTER QUOTE -->
+  <div class="footer-quote">
+    The family is a system. When one part changes, the whole system shifts. The question isn't who's broken — it's what pattern is holding everyone in place.
+  </div>
+
+  <!-- REFERENCES -->
+  <div class="references">
+    <h3>References</h3>
+    <ol>
+      <li>Bowen Theory Academy. (n.d.). <em>The Eight Concepts of Bowen Theory</em>. Retrieved from <a href="https://bowentheoryacademy.org">bowentheoryacademy.org</a></li>
+      <li>The Bowen Center for the Study of the Family. (n.d.). <em>Murray Bowen: Biography</em>. Retrieved from <a href="https://www.thebowencenter.org">thebowencenter.org</a></li>
+      <li>The Bowen Center for the Study of the Family. (n.d.). <em>Theory Overview</em>. Retrieved from <a href="https://www.thebowencenter.org">thebowencenter.org</a></li>
+      <li>Family Systems Institute. (n.d.). <em>A Brief History of Bowen
